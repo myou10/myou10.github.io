@@ -69,27 +69,22 @@
 
   
   .dash { max-width: 860px; margin: 0 auto; }   
-  .dash-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
-  .dash-head h3 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
   .dash-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
   .dash-tabs button, .dash-pages button { font-family: inherit; cursor: pointer; border-radius: 999px; font-weight: 700; }
   .dash-tabs button { min-height: 36px; padding: 0 14px; font-size: 13px; border: 1px solid var(--line); background: var(--white); color: var(--ink); }
   .dash-tabs button[aria-selected="true"] { background: var(--green-deep); border-color: var(--green-deep); color: var(--white); }
   .dash-panel { background: var(--white); border-radius: 20px; padding: 20px; }
-  .dash-info { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: start; margin-bottom: 18px; }
+  .dash-info { margin-bottom: 18px; }
   .dash-info h4 { margin: 0; font-size: 18px; font-weight: 800; }
   .dash-info p { margin: 0; color: var(--ink-soft); font-size: 14px; max-width: 46em; }
-  .dash-info .tags { grid-column: 1; margin: 8px 0 0; }
-  .dash-count { grid-row: 1 / span 2; grid-column: 2; font-family: var(--mono); font-size: 14px; color: var(--green-deep); white-space: nowrap; }
+  .dash-info .tags { margin: 8px 0 0; }
+  .dash-count { font-family: var(--mono); font-size: 14px; color: var(--green-deep); white-space: nowrap; }
   .dash-stage { position: relative; }
   .dash-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 14px; border: 1px solid var(--line); background: var(--cream); }
   .dash-track::-webkit-scrollbar { display: none; }
   .dash-track:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 3px; }
   .dash-track figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
   .dash-track img { width: 100%; aspect-ratio: 1179 / 663; object-fit: contain; display: block; }
-  .dash-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--ink); font-size: 17px; cursor: pointer; display: grid; place-items: center; }
-  .dash-nav.prev { left: 12px; } .dash-nav.next { right: 12px; }
-  .dash-nav:disabled { opacity: .35; cursor: default; }
   .dash-caption { margin: 16px 0 0; font-size: 14px; color: var(--ink); min-height: 1.5em; }
   .dash-track figure { position: relative; }
   
@@ -126,15 +121,12 @@
   .dash-note { margin: 14px 0 0; padding: 10px 14px; border-left: 3px solid var(--pink-deep); background: var(--cream); font-size: 13px; color: var(--ink); }
   .dash-toggle { margin-top: 10px; background: none; border: 0; padding: 0; font: 700 13px var(--ui); color: var(--green-deep); cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .dash-track .mark { transition: none; } }
-  .dash-pages { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .dash-pages { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .dash-pages button { flex: none; min-height: 36px; padding: 0 14px; font-size: 13px; border: 1px solid var(--line); background: var(--cream); color: var(--ink); }
   .dash-pages button[aria-current="true"] { background: var(--pink); border-color: var(--pink); color: var(--pink-deep); }
   .dash-pages .num { font-family: var(--mono); margin-right: 6px; }
   @media (max-width: 860px) {
     .dash-panel { padding: 16px; border-radius: 20px; }
-    .dash-info { grid-template-columns: 1fr; }
-    .dash-count { grid-row: auto; grid-column: 1; }
-    .dash-nav { display: none; }           
     .dash-legend { grid-template-columns: 1fr; }
     .dash-track .mark { width: 16px; height: 16px; font-size: 9px; border-width: 1px; }
   }
@@ -150,9 +142,6 @@
   .exp summary:hover { background: var(--white); }
   .avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; border: 1px solid var(--line); }
   .exp .name { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 6px; }
-  .exp .chev { font-size: 12px; color: var(--ink-soft); transition: transform .2s; opacity: 0; }
-  .exp summary:hover .chev, .exp[open] .chev { opacity: 1; }
-  .exp[open] .chev { transform: rotate(180deg); }
   .exp .role { display: block; font-size: 14px; font-weight: 400; color: var(--ink-soft); }
   .exp .date { font-size: 13px; color: var(--ink-soft); text-align: right; white-space: nowrap; }
   .exp .detail { padding: 0 12px 16px 76px; color: var(--ink-soft); font-size: 15px; }
@@ -161,7 +150,6 @@
   .exp .detail b { color: var(--ink); }
   .exp .detail ul ul { margin-top: 4px; }
   .exp .detail ul ul li { margin-bottom: 4px; }
-  @media (prefers-reduced-motion: reduce) { .exp .chev { transition: none; } }
   @media (max-width: 560px) {
     .exp summary { grid-template-columns: 40px 1fr; align-items: start; row-gap: 2px; }
     .avatar { grid-row: span 2; }
@@ -188,12 +176,36 @@
     .stage { width: 84%; }   
     nav { display: none; }
   }
+  .steps { margin: 0 0 18px; padding: 14px 18px 14px 36px; border-radius: 16px; background: var(--white); font-size: 14px; }
+  .steps li { margin: 3px 0; }
+  .step { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .step .n { padding: 2px 10px; border-radius: 999px; background: var(--green-deep); color: var(--white); font-size: 12px; white-space: nowrap; }
+  .dash-choose { margin-bottom: 18px; }
+  .dash-panel .step { margin-top: 18px; }
+  .dash-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+  .dash-tabs .cnt { margin-left: 6px; font-weight: 400; }
+  .dash-hint { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); }
+
+  .fold > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; margin-bottom: 10px; cursor: pointer; }
+  .fold > summary::-webkit-details-marker { display: none; }
+  .fold > summary h3, .exp-wrap .fold > summary h3.sub { margin: 0; }
+  .exp-wrap .fold { margin-top: 40px; }
+  .pill { flex: none; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--green-deep); font: 700 12px var(--ui); white-space: nowrap; cursor: pointer; }
+  details > summary .when-open, details[open] > summary .when-closed { display: none; }
+  details[open] > summary .when-open { display: inline; }
+  summary:focus-visible, .pill:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 2px; }
+  .exp-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: -16px 0 12px; padding: 0 12px; font-size: 14px; color: var(--ink-soft); }
+  .exp .side { display: grid; justify-items: end; gap: 6px; }
+  @media (max-width: 560px) { .exp .side { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; } }
+  .pill:disabled { opacity: .4; cursor: default; }
+  .dash-hint { margin: 0 0 14px; }
+  .web h3 { margin: 0; }
 </style>
 </head>
 <body>
 <header><div class="shell">
   <span class="logo">Thái Hân</span>
-  <nav><a href="#gioi-thieu">Giới thiệu</a><a href="#du-an">Dự án</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ky-nang">Kỹ năng</a><a href="#lien-he">Liên hệ</a></nav>
+  <nav><a href="#gioi-thieu">Giới thiệu</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ky-nang">Kỹ năng</a><a href="#du-an">Dự án</a><a href="#lien-he">Liên hệ</a></nav>
   <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-lang="vi" aria-pressed="true">VI</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
 </div></header>
 
@@ -218,37 +230,130 @@
   </div>
 </div></section>
 
+<section class="block" id="kinh-nghiem"><div class="shell exp-wrap">
+  <div class="eyebrow">Kinh nghiệm</div>
+  <h2>Hành trình làm dữ liệu</h2>
+  <div class="exp-tools"><span>Bấm vào từng mục để xem chi tiết.</span><button class="pill" id="exp-all" type="button">Mở tất cả</button></div>
+
+  <details class="exp">
+    <summary>
+      <span class="avatar" style="background:var(--pink);color:var(--pink-deep)">IS</span>
+      <span><span class="name">Intershop Company Limited</span><span class="role">Thực tập sinh Phân tích dữ liệu · TP.HCM</span></span>
+      <span class="side"><span class="date">04/2026 – 10/2026</span><span class="pill"><span class="when-closed">Xem chi tiết +</span><span class="when-open">Thu gọn −</span></span></span>
+    </summary>
+    <div class="detail"><ul>
+      <li><b>Thu thập &amp; chất lượng dữ liệu</b>
+        <ul>
+          <li>Thu thập, làm sạch và kiểm tra dữ liệu kinh doanh từ DMS, POS, MISA AMIS và SharePoint bằng SQL, Python và Excel / Power Query.</li>
+          <li>Duy trì business rules, bảng mapping và logic kiểm tra master data để báo cáo nhất quán, đáng tin cậy.</li>
+        </ul></li>
+      <li><b>Theo dõi hiệu quả &amp; KPI</b>
+        <ul>
+          <li>Xây và duy trì dashboard Power BI theo dõi doanh số, vận hành cho All Channel, Retail, Ecommerce và Inventory.</li>
+          <li>Phân tích kết quả theo thời gian, khu vực, sản phẩm, khách hàng và kênh bán, phục vụ báo cáo định kỳ và câu hỏi phát sinh.</li>
+        </ul></li>
+      <li><b>Báo cáo, tài liệu &amp; hỗ trợ quy trình</b>
+        <ul>
+          <li>Viết tài liệu kỹ thuật, sơ đồ luồng dữ liệu, business rules và hướng dẫn dùng dashboard cho người dùng.</li>
+          <li>Làm flow Power Automate gửi báo cáo theo lịch và hỗ trợ các việc nội bộ lặp lại.</li>
+        </ul></li>
+    </ul></div>
+  </details>
+
+  <details class="exp">
+    <summary>
+      <span class="avatar" style="background:var(--green);color:var(--green-deep)">VL</span>
+      <span><span class="name">VY LE Training Company Limited</span><span class="role">Thực tập sinh Chuyển đổi Dữ liệu &amp; BI · TP.HCM</span></span>
+      <span class="side"><span class="date">09/2025 – 12/2025</span><span class="pill"><span class="when-closed">Xem chi tiết +</span><span class="when-open">Thu gọn −</span></span></span>
+    </summary>
+    <div class="detail"><ul>
+      <li><b>Cải thiện báo cáo giờ làm</b>
+        <ul>
+          <li>Thu thập và tổng hợp giờ làm việc của nhân viên.</li>
+          <li>Theo dõi chấm công hằng ngày và giờ làm thực tế.</li>
+          <li>So sánh lịch làm việc kế hoạch với giờ làm thực tế.</li>
+        </ul></li>
+      <li><b>Báo cáo chi phí quà tặng lớp học &amp; văn phòng</b>
+        <ul>
+          <li>Quản lý dữ liệu tồn kho và kiểm tra mức tồn tối thiểu.</li>
+          <li>Góp phần giảm tình trạng thiếu vật phẩm và lên kế hoạch tồn kho tốt hơn.</li>
+          <li>Theo dõi chi phí theo lớp học và phòng ban.</li>
+          <li>Kiểm tra trạng thái thanh toán nội bộ để giảm sai sót tài chính.</li>
+        </ul></li>
+    </ul></div>
+  </details>
+
+  <h3 class="sub">Học vấn</h3>
+  <details class="exp">
+    <summary>
+      <span class="avatar" style="background:var(--white);color:var(--ink)">HU</span>
+      <span><span class="name">Đại học Công nghệ TP.HCM (HUTECH)</span><span class="role">Hệ thống thông tin quản lý · GPA 3.4/4.0</span></span>
+      <span class="side"><span class="date">2022 – 2026</span><span class="pill"><span class="when-closed">Xem chi tiết +</span><span class="when-open">Thu gọn −</span></span></span>
+    </summary>
+    <div class="detail"><ul>
+      <li><b>Chứng chỉ:</b> Azure Data Fundamentals (DP-900), SQL Intermediate (HackerRank), TOEIC 790.</li>
+    </ul></div>
+  </details>
+
+  <details class="fold" id="ky-nang" open>
+  <summary><h3 class="sub">Kỹ năng</h3><span class="pill"><span class="when-closed">Xem chi tiết +</span><span class="when-open">Thu gọn −</span></span></summary>
+  <dl class="skills">
+    <dt>Phân tích dữ liệu &amp; BI</dt><dd class="tags"><span class="tag">Power BI</span><span class="tag">Power Query</span><span class="tag">Excel</span></dd>
+    <dt>Cơ sở dữ liệu</dt><dd class="tags"><span class="tag">SQL Server</span><span class="tag">PostgreSQL</span></dd>
+    <dt>Lập trình</dt><dd class="tags"><span class="tag">Python</span></dd>
+    <dt>Tự động hoá</dt><dd class="tags"><span class="tag">Power Automate</span></dd>
+    <dt>Công cụ</dt><dd class="tags"><span class="tag">Microsoft Office</span><span class="tag">Teams</span><span class="tag">SharePoint</span><span class="tag">MISA AMIS</span><span class="tag">AI</span></dd>
+    <dt>Thiết kế</dt><dd class="tags"><span class="tag">Draw.io</span><span class="tag">Figma</span></dd>
+    <dt>Kỹ năng mềm</dt><dd class="tags"><span class="tag">Tư duy phân tích</span><span class="tag">Giải quyết vấn đề</span><span class="tag">Làm việc nhóm &amp; giao tiếp</span><span class="tag">Quản lý thời gian</span><span class="tag">Báo cáo &amp; thuyết trình</span></dd>
+  </dl>
+  </details>
+</div></section>
+
 <section class="block on-green" id="du-an"><div class="shell">
   <div class="eyebrow">Dự án</div>
   <h2>Những thứ mình đã làm</h2>
     <div class="dash" id="dash">
-    <div class="dash-head">
-      <h3>Dashboard Power BI</h3>
+    <details class="fold" open>
+    <summary><h3>Dashboard Power BI</h3><span class="pill"><span class="when-closed">Xem chi tiết +</span><span class="when-open">Thu gọn −</span></span></summary>
+    <ol class="steps">
+      <li>Chọn một dashboard ở hàng nút ngay bên dưới.</li>
+      <li>Mỗi dashboard có một hoặc nhiều trang: bấm tên trang, bấm nút Trang trước / Trang sau, hoặc vuốt ngang trên ảnh.</li>
+      <li>Số tròn trên ảnh khớp với phần giải thích cùng số ở dưới ảnh.</li>
+    </ol>
+    <div class="dash-choose">
+      <p class="step"><span class="n">Bước 1</span><span>Chọn dashboard</span></p>
       <div class="dash-tabs" role="tablist" aria-label="Chọn dashboard"></div>
     </div>
     <div class="dash-panel">
       <div class="dash-info">
         <h4 id="dash-name"></h4>
-        <span class="dash-count" aria-live="polite"></span>
         <p id="dash-desc"></p>
         <div class="tags" id="dash-tags"></div>
       </div>
+      <p class="step" data-tr><span class="n">Bước 2</span><span>Chọn trang muốn xem</span></p>
+      <div class="dash-pages" aria-label="Các trang"></div>
+      <p class="dash-hint" hidden></p>
       <div class="dash-stage">
         <div class="dash-track" tabindex="0" aria-roledescription="trình chiếu" aria-label="Các trang dashboard, dùng phím mũi tên để chuyển"></div>
-        <button class="dash-nav prev" type="button" aria-label="Trang trước">←</button>
-        <button class="dash-nav next" type="button" aria-label="Trang sau">→</button>
       </div>
-      <div class="dash-pages" aria-label="Các trang"></div>
+      <div class="dash-bar">
+        <button class="pill prev" type="button" data-tr>← <span>Trang trước</span></button>
+        <span class="dash-count" aria-live="polite"></span>
+        <button class="pill next" type="button" data-tr><span>Trang sau</span> →</button>
+      </div>
+      <p class="step" data-tr><span class="n">Bước 3</span><span>Đọc ý nghĩa trang và chú thích theo số</span></p>
       <p class="dash-note" hidden></p>
       <p class="dash-caption"></p>
       <ol class="dash-legend" aria-label="Chú thích các thành phần"></ol>
       <button class="dash-toggle" type="button" aria-pressed="true">Ẩn số chú thích</button>
     </div>
     <p class="note">Các dashboard dùng dữ liệu mô phỏng, không phải số liệu thật của công ty.</p>
+    </details>
   </div>
 
   <div class="web">
-    <h3>Dự án web cá nhân</h3>
+    <details class="fold" open>
+    <summary><h3>Dự án web cá nhân</h3><span class="pill"><span class="when-closed">Xem chi tiết +</span><span class="when-open">Thu gọn −</span></span></summary>
     <div class="grid">
       <article class="card">
         <img src="img/corkboard.jpg" alt="Trang Bắt đầu của CorkBoard">
@@ -261,6 +366,7 @@
           <a class="demo" href="https://hom-nay-quay-gi.vercel.app/" target="_blank" rel="noopener">Xem demo →</a></div>
       </article>
     </div>
+    </details>
   </div>
 </div></section>
 
@@ -413,12 +519,18 @@
     const b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = d.tab;
     b.addEventListener('click', () => show(d));
-    tabs.append(b); d.btn = b;
+    d.cnt = Object.assign(document.createElement('span'), { className: 'cnt' });
+    b.append(d.cnt); tabs.append(b); d.btn = b;
   });
 
   function show(d) {
     cur = d; idx = 0;
-    DASHBOARDS.forEach(x => x.btn.setAttribute('aria-selected', x === d));
+    DASHBOARDS.forEach(x => {
+      x.btn.setAttribute('aria-selected', x === d);
+      x.cnt.textContent = '· ' + x.pages.length + ' ' + (lang === 'en' ? (x.pages.length > 1 ? 'pages' : 'page') : 'trang');
+    });
+    $('.dash-hint').hidden = d.pages.length > 1;
+    $('.dash-hint').textContent = T('Dashboard này có 1 trang. Muốn xem thêm, hãy chọn dashboard khác ở Bước 1.');
     $('#dash-name').textContent = d.name + ' Dashboard';
     $('#dash-desc').textContent = T(d.desc);
     $('#dash-tags').replaceChildren(...d.tags.map(t => Object.assign(document.createElement('span'), { className: 'tag', textContent: t })));
@@ -455,7 +567,7 @@
 
   function update() {
     const n = cur.pages.length;
-    $('.dash-count').textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+    $('.dash-count').textContent = T('Trang') + ' ' + (idx + 1) + ' / ' + n;
     const pg = cur.pages[idx];
     const note = NOTES[pg.src];
     $('.dash-note').hidden = !note;
@@ -487,7 +599,7 @@
   track.addEventListener('scroll', () => {
     clearTimeout(t);
     t = setTimeout(() => {
-      if (Date.now() - auto < 900) return;
+      if (Date.now() - auto < 900 || !track.clientWidth) return;   // khung đang thu gọn thì bỏ qua
       const i = Math.round(track.scrollLeft / track.clientWidth);
       if (i !== idx) { idx = i; update(); }
     }, 80);
@@ -498,7 +610,8 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
   });
-  addEventListener('resize', () => { track.scrollLeft = idx * track.clientWidth; });
+  // Đổi cỡ màn hình hoặc mở lại khung đã thu gọn: đưa ảnh về đúng trang đang xem.
+  new ResizeObserver(() => { if (track.clientWidth) track.scrollLeft = idx * track.clientWidth; }).observe(track);
 
   // Rê chuột vào dòng giải thích thì số tương ứng trên ảnh nổi lên, và ngược lại.
   function hi(k) {
@@ -520,82 +633,6 @@
   show(DASHBOARDS[0]);
 </script>
 
-<section class="block" id="kinh-nghiem"><div class="shell exp-wrap">
-  <div class="eyebrow">Kinh nghiệm</div>
-  <h2>Hành trình làm dữ liệu</h2>
-
-  <details class="exp" open>
-    <summary>
-      <span class="avatar" style="background:var(--pink);color:var(--pink-deep)">IS</span>
-      <span><span class="name">Intershop Company Limited <span class="chev">▾</span></span><span class="role">Thực tập sinh Phân tích dữ liệu · TP.HCM</span></span>
-      <span class="date">04/2026 – 10/2026</span>
-    </summary>
-    <div class="detail"><ul>
-      <li><b>Thu thập &amp; chất lượng dữ liệu</b>
-        <ul>
-          <li>Thu thập, làm sạch và kiểm tra dữ liệu kinh doanh từ DMS, POS, MISA AMIS và SharePoint bằng SQL, Python và Excel / Power Query.</li>
-          <li>Duy trì business rules, bảng mapping và logic kiểm tra master data để báo cáo nhất quán, đáng tin cậy.</li>
-        </ul></li>
-      <li><b>Theo dõi hiệu quả &amp; KPI</b>
-        <ul>
-          <li>Xây và duy trì dashboard Power BI theo dõi doanh số, vận hành cho All Channel, Retail, Ecommerce và Inventory.</li>
-          <li>Phân tích kết quả theo thời gian, khu vực, sản phẩm, khách hàng và kênh bán, phục vụ báo cáo định kỳ và câu hỏi phát sinh.</li>
-        </ul></li>
-      <li><b>Báo cáo, tài liệu &amp; hỗ trợ quy trình</b>
-        <ul>
-          <li>Viết tài liệu kỹ thuật, sơ đồ luồng dữ liệu, business rules và hướng dẫn dùng dashboard cho người dùng.</li>
-          <li>Làm flow Power Automate gửi báo cáo theo lịch và hỗ trợ các việc nội bộ lặp lại.</li>
-        </ul></li>
-    </ul></div>
-  </details>
-
-  <details class="exp" open>
-    <summary>
-      <span class="avatar" style="background:var(--green);color:var(--green-deep)">VL</span>
-      <span><span class="name">VY LE Training Company Limited <span class="chev">▾</span></span><span class="role">Thực tập sinh Chuyển đổi Dữ liệu &amp; BI · TP.HCM</span></span>
-      <span class="date">09/2025 – 12/2025</span>
-    </summary>
-    <div class="detail"><ul>
-      <li><b>Cải thiện báo cáo giờ làm</b>
-        <ul>
-          <li>Thu thập và tổng hợp giờ làm việc của nhân viên.</li>
-          <li>Theo dõi chấm công hằng ngày và giờ làm thực tế.</li>
-          <li>So sánh lịch làm việc kế hoạch với giờ làm thực tế.</li>
-        </ul></li>
-      <li><b>Báo cáo chi phí quà tặng lớp học &amp; văn phòng</b>
-        <ul>
-          <li>Quản lý dữ liệu tồn kho và kiểm tra mức tồn tối thiểu.</li>
-          <li>Góp phần giảm tình trạng thiếu vật phẩm và lên kế hoạch tồn kho tốt hơn.</li>
-          <li>Theo dõi chi phí theo lớp học và phòng ban.</li>
-          <li>Kiểm tra trạng thái thanh toán nội bộ để giảm sai sót tài chính.</li>
-        </ul></li>
-    </ul></div>
-  </details>
-
-  <h3 class="sub">Học vấn</h3>
-  <details class="exp" open>
-    <summary>
-      <span class="avatar" style="background:var(--white);color:var(--ink)">HU</span>
-      <span><span class="name">Đại học Công nghệ TP.HCM (HUTECH) <span class="chev">▾</span></span><span class="role">Hệ thống thông tin quản lý · GPA 3.4/4.0</span></span>
-      <span class="date">2022 – 2026</span>
-    </summary>
-    <div class="detail"><ul>
-      <li><b>Chứng chỉ:</b> Azure Data Fundamentals (DP-900), SQL Intermediate (HackerRank), TOEIC 790.</li>
-    </ul></div>
-  </details>
-
-  <h3 class="sub" id="ky-nang">Kỹ năng</h3>
-  <dl class="skills">
-    <dt>Phân tích dữ liệu &amp; BI</dt><dd class="tags"><span class="tag">Power BI</span><span class="tag">Power Query</span><span class="tag">Excel</span></dd>
-    <dt>Cơ sở dữ liệu</dt><dd class="tags"><span class="tag">SQL Server</span><span class="tag">PostgreSQL</span></dd>
-    <dt>Lập trình</dt><dd class="tags"><span class="tag">Python</span></dd>
-    <dt>Tự động hoá</dt><dd class="tags"><span class="tag">Power Automate</span></dd>
-    <dt>Công cụ</dt><dd class="tags"><span class="tag">Microsoft Office</span><span class="tag">Teams</span><span class="tag">SharePoint</span><span class="tag">MISA AMIS</span><span class="tag">AI</span></dd>
-    <dt>Thiết kế</dt><dd class="tags"><span class="tag">Draw.io</span><span class="tag">Figma</span></dd>
-    <dt>Kỹ năng mềm</dt><dd class="tags"><span class="tag">Tư duy phân tích</span><span class="tag">Giải quyết vấn đề</span><span class="tag">Làm việc nhóm &amp; giao tiếp</span><span class="tag">Quản lý thời gian</span><span class="tag">Báo cáo &amp; thuyết trình</span></dd>
-  </dl>
-</div></section>
-
 <section class="contact" id="lien-he"><div class="shell">
   <div class="eyebrow">Liên hệ</div>
   <h2>Cùng làm việc nhé?</h2>
@@ -611,7 +648,8 @@
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const n = walker.currentNode, key = n.data.trim();
-    if (key && !n.parentElement.closest('script, .dash-panel, .dash-tabs, .lang')) texts.push([n, n.data, key]);
+    const box = n.parentElement;
+    if (key && !box.closest('script, .dash-tabs, .lang, #exp-all') && (!box.closest('.dash-panel') || box.closest('[data-tr]'))) texts.push([n, n.data, key]);
   }
   document.querySelectorAll('[aria-label], [aria-roledescription], .card img[alt]').forEach(el => {
     if (el.closest('.lang')) return;
@@ -628,9 +666,18 @@
     show(cur);
     idx = keep; track.scrollLeft = keep * track.clientWidth; update();
     toggleText();
+    expText();
     try { localStorage.setItem('portfolio-lang', l); } catch {}
   }
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  // Kinh nghiệm: nút mở / thu gọn tất cả.
+  const exps = [...document.querySelectorAll('details.exp')], expAll = document.getElementById('exp-all');
+  function expText() { expAll.textContent = T(exps.every(d => d.open) ? 'Thu gọn tất cả' : 'Mở tất cả'); }
+  expAll.addEventListener('click', () => { const open = !exps.every(d => d.open); exps.forEach(d => { d.open = open; }); expText(); });
+  exps.forEach(d => d.addEventListener('toggle', expText));
+  // Bấm Kỹ năng trên menu thì mở lại mục này nếu đang thu gọn.
+  document.querySelector('nav a[href="#ky-nang"]').addEventListener('click', () => { document.getElementById('ky-nang').open = true; });
 
   let start = new URLSearchParams(location.search).get('lang');
   try { start = start || localStorage.getItem('portfolio-lang'); } catch {}
